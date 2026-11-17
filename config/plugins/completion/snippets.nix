@@ -1,62 +1,8 @@
-{...}: {
-  # Enhanced LuaSnip Configuration
-  # https://nix-community.github.io/nixvim/plugins/luasnip/index.html
-
-  # `friendly-snippets` contains a variety of premade snippets
-  # See the README about individual language/framework/plugin snippets:
-  # https://github.com/rafamadriz/friendly-snippets
-  plugins.friendly-snippets.enable = true;
-
-  # Required Lua package for LuaSnip regex support
-  extraLuaPackages = ps: [ps.jsregexp];
-
-  plugins.luasnip = {
-    enable = true;
-
-    settings = {
-      # Enable autotriggered snippets
-      enable_autosnippets = true;
-
-      # Use Tab to jump through snippet nodes
-      store_selection_keys = "<Tab>";
-
-      # Update snippets as you type
-      update_events = "TextChanged,TextChangedI";
-
-      # Delete snippet when jumping backwards
-      delete_check_events = "TextChanged";
-
-      # History navigation
-      history = true;
-
-      # Extended filetypes
-      ext_opts = {
-        __raw = ''
-          {
-            [require("luasnip.util.types").choiceNode] = {
-              active = {
-                virt_text = { { "●", "DiagnosticWarn" } }
-              }
-            },
-            [require("luasnip.util.types").insertNode] = {
-              active = {
-                virt_text = { { "●", "DiagnosticInfo" } }
-              }
-            }
-          }
-        '';
-      };
-    };
-  };
-
-  # Add cmp-luasnip for better integration
-  plugins.cmp_luasnip.enable = true;
-
-  # Load Go snippets from external file
-  extraConfigLuaPre = builtins.readFile ./snippets/go.lua;
-
-  # Enhanced snippet keybindings
-  extraConfigLua = ''
+{...}: let
+  snippetsLua = ''
+    require('lz.n').trigger_load('cmp_luasnip')
+    -- Go snippets (defines the global go_snippets); needs luasnip, so it runs here
+    ${builtins.readFile ./snippets/go.lua}
     local ls = require("luasnip")
 
     -- Load friendly-snippets (VSCode-style snippets)
@@ -105,6 +51,69 @@
       end
     end, {silent = true, desc = "Change choice in snippet"})
   '';
+in {
+  # Enhanced LuaSnip Configuration
+  # https://nix-community.github.io/nixvim/plugins/luasnip/index.html
+
+  # `friendly-snippets` contains a variety of premade snippets
+  # See the README about individual language/framework/plugin snippets:
+  # https://github.com/rafamadriz/friendly-snippets
+  plugins.friendly-snippets.enable = true;
+
+  # Required Lua package for LuaSnip regex support
+  extraLuaPackages = ps: [ps.jsregexp];
+
+  plugins.luasnip = {
+    enable = true;
+
+    lazyLoad.settings = {
+      event = "InsertEnter";
+      cmd = "SnippetsList";
+    };
+    luaConfig.post = snippetsLua;
+
+    settings = {
+      # Enable autotriggered snippets
+      enable_autosnippets = true;
+
+      # Use Tab to jump through snippet nodes
+      store_selection_keys = "<Tab>";
+
+      # Update snippets as you type
+      update_events = "TextChanged,TextChangedI";
+
+      # Delete snippet when jumping backwards
+      delete_check_events = "TextChanged";
+
+      # History navigation
+      history = true;
+
+      # Extended filetypes
+      ext_opts = {
+        __raw = ''
+          {
+            [require("luasnip.util.types").choiceNode] = {
+              active = {
+                virt_text = { { "●", "DiagnosticWarn" } }
+              }
+            },
+            [require("luasnip.util.types").insertNode] = {
+              active = {
+                virt_text = { { "●", "DiagnosticInfo" } }
+              }
+            }
+          }
+        '';
+      };
+    };
+  };
+
+  # Add cmp-luasnip for better integration
+  plugins.cmp_luasnip = {
+    enable = true;
+    # cmp_luasnip requires luasnip on load, so it is pulled in by luasnip's post config.
+    lazyLoad.settings.lazy = true;
+  };
 
   keymaps = [
     {
