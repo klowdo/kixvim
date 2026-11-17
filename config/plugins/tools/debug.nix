@@ -11,14 +11,29 @@
 
       extensions = {
       };
+
+      # Loaded on first use (keymaps/commands call trigger_load); companions load with it.
+      lazyLoad.settings = {
+        lazy = true;
+        # dap-go's setup is emitted into dap's `after`, so it must be on the rtp first.
+        before.__raw = "function() require('lz.n').trigger_load('nvim-dap-go') end";
+      };
+      luaConfig.post = ''
+        require('lz.n').trigger_load({ 'nvim-dap-ui', 'nvim-dap-virtual-text', 'nvim-dap-lldb' })
+        require('dap').listeners.after.event_initialized['dapui_config'] = require('dapui').open
+        require('dap').listeners.before.event_terminated['dapui_config'] = require('dapui').close
+        require('dap').listeners.before.event_exited['dapui_config'] = require('dapui').close
+      '';
     };
     dap-virtual-text = {
       enable = true;
+      lazyLoad.settings.lazy = true;
     };
 
     # Creates a beautiful debugger UI
     dap-ui = {
       enable = true;
+      lazyLoad.settings.lazy = true;
 
       settings = {
         # Set icons to characters that are more likely to work in every terminal.
@@ -48,6 +63,7 @@
     # Add your own debuggers here
     dap-go = {
       enable = true;
+      lazyLoad.settings.lazy = true;
       # Full dap-go configuration with test debugging support
       settings = {
         # Delve settings
@@ -105,6 +121,7 @@
     ## C  provide C, C++, and Rust debugging support.
     dap-lldb = {
       enable = true;
+      lazyLoad.settings.lazy = true;
     };
   };
 
@@ -113,61 +130,61 @@
     {
       mode = "n";
       key = "<leader>dc";
-      action.__raw = "function() require('dap').continue() end";
+      action.__raw = "function() require('lz.n').trigger_load('nvim-dap'); require('dap').continue() end";
       options.desc = "Debug: Continue";
     }
     {
       mode = "n";
       key = "<leader>di";
-      action.__raw = "function() require('dap').step_into() end";
+      action.__raw = "function() require('lz.n').trigger_load('nvim-dap'); require('dap').step_into() end";
       options.desc = "Debug: Step Into";
     }
     {
       mode = "n";
       key = "<leader>do";
-      action.__raw = "function() require('dap').step_over() end";
+      action.__raw = "function() require('lz.n').trigger_load('nvim-dap'); require('dap').step_over() end";
       options.desc = "Debug: Step Over";
     }
     {
       mode = "n";
       key = "<leader>dO";
-      action.__raw = "function() require('dap').step_out() end";
+      action.__raw = "function() require('lz.n').trigger_load('nvim-dap'); require('dap').step_out() end";
       options.desc = "Debug: Step Out";
     }
     {
       mode = "n";
       key = "<leader>db";
-      action.__raw = "function() require('dap').toggle_breakpoint() end";
+      action.__raw = "function() require('lz.n').trigger_load('nvim-dap'); require('dap').toggle_breakpoint() end";
       options.desc = "Debug: Toggle Breakpoint";
     }
     {
       mode = "n";
       key = "<leader>dB";
-      action.__raw = "function() require('dap').set_breakpoint(vim.fn.input 'Breakpoint condition: ') end";
+      action.__raw = "function() require('lz.n').trigger_load('nvim-dap'); require('dap').set_breakpoint(vim.fn.input 'Breakpoint condition: ') end";
       options.desc = "Debug: Conditional Breakpoint";
     }
     {
       mode = "n";
       key = "<leader>du";
-      action.__raw = "function() require('dapui').toggle() end";
+      action.__raw = "function() require('lz.n').trigger_load('nvim-dap'); require('dapui').toggle() end";
       options.desc = "Debug: Toggle UI";
     }
     {
       mode = "n";
       key = "<leader>dx";
-      action.__raw = "function() require('dap').terminate() end";
+      action.__raw = "function() require('lz.n').trigger_load('nvim-dap'); require('dap').terminate() end";
       options.desc = "Debug: Terminate";
     }
     {
       mode = "n";
       key = "<leader>dgt";
-      action.__raw = "function() require('dap-go').debug_test() end";
+      action.__raw = "function() require('lz.n').trigger_load('nvim-dap'); require('dap-go').debug_test() end";
       options.desc = "Debug: Go test at cursor";
     }
     {
       mode = "n";
       key = "<leader>dgl";
-      action.__raw = "function() require('dap-go').debug_last_test() end";
+      action.__raw = "function() require('lz.n').trigger_load('nvim-dap'); require('dap-go').debug_last_test() end";
       options.desc = "Debug: Go last test";
     }
     {
@@ -180,12 +197,9 @@
 
   # https://nix-community.github.io/nixvim/NeovimOptions/index.html?highlight=extraconfiglua#extraconfiglua
   extraConfigLua = ''
-    require('dap').listeners.after.event_initialized['dapui_config'] = require('dapui').open
-    require('dap').listeners.before.event_terminated['dapui_config'] = require('dapui').close
-    require('dap').listeners.before.event_exited['dapui_config'] = require('dapui').close
-
     -- Custom command for DAP remote Go debugging
     vim.api.nvim_create_user_command('DapGoRemote', function(opts)
+      require('lz.n').trigger_load('nvim-dap')
       local host = "127.0.0.1"
       local port = 40000
 
@@ -218,6 +232,7 @@
 
     -- Quick command for connecting to default remote debugger
     vim.api.nvim_create_user_command("DapGoRemoteDefault", function()
+      require('lz.n').trigger_load('nvim-dap')
       local dap = require("dap")
       dap.run({
         type = "go",
