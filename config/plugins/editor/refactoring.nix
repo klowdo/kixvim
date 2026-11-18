@@ -5,6 +5,7 @@
 
   plugins.refactoring = {
     enable = true;
+    lazyLoad.settings.event = "DeferredUIEnter";
     enableTelescope = false;
     settings = {
       prompt_func_return_type = {

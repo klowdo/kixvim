@@ -12,6 +12,7 @@
 
   plugins.neotest = {
     enable = true;
+    lazyLoad.settings.event = "DeferredUIEnter";
     settings = {
       output = {
         enabled = true;

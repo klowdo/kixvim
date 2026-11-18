@@ -1,6 +1,7 @@
 {
   plugins.quicker = {
     enable = true;
+    lazyLoad.settings.event = "DeferredUIEnter";
     settings = {
       keys = [
         {
