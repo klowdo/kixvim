@@ -253,6 +253,7 @@
       },
       "original": {
         "owner": "Apeiros-46B",
+        "ref": "legacy",
         "repo": "qalc.nvim",
         "type": "github"
       }
