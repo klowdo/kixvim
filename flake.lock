@@ -213,7 +213,7 @@
     "pkgs-by-name-for-flake-parts": {
       "locked": {
         "lastModified": 1789628227,
-        "narHash": "sha256-UKDh+aYJKv2SfS3YpAq/xgQJ5QfC2Ex7E3ToUagTU6M=",
+        "narHash": "sha256-PC+g00FlwHgA/MyejBAEtQLRnrZLiA/Eo7i0rEkZ7bE=",
         "owner": "drupol",
         "repo": "pkgs-by-name-for-flake-parts",
         "rev": "da796090e8b34326a4aaf0c173df514f135b3907",
