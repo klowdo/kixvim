@@ -31,7 +31,7 @@
       flake = false;
     };
     qalc-nvim = {
-      url = "github:Apeiros-46B/qalc.nvim";
+      url = "github:Apeiros-46B/qalc.nvim/legacy";
       flake = false;
     };
     overseer-nvim = {
