@@ -111,11 +111,11 @@
     "go-nvim": {
       "flake": false,
       "locked": {
-        "lastModified": 1795082130,
-        "narHash": "sha256-wJczCxJ8X/JVxw+IyBx8JF5fOZgZYoOMC4gm0mP1izc=",
+        "lastModified": 1797217369,
+        "narHash": "sha256-qL7e8f5O0BWcLZUfN9H9D3Uz2VsO2PKBjx+3P8SKRZ8=",
         "owner": "ray-x",
         "repo": "go.nvim",
-        "rev": "7be72a67e3850d9dae7fd46681c7c8d521e1d98c",
+        "rev": "660ae9370831211a813cf1bc6022966281ad61fc",
         "type": "github"
       },
       "original": {
