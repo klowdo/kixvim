@@ -180,11 +180,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1796767873,
-        "narHash": "sha256-x3cu6AZKei3BG8NfQTQ0jX06tDyxgHGB1hl9WzNx1ug=",
+        "lastModified": 1798047562,
+        "narHash": "sha256-sEwuYSlubCO4eXdYEY+uysM3dIaKHN8bCd1wSF6P1SM=",
         "owner": "nix-community",
         "repo": "nixvim",
-        "rev": "7a670a66c735f4d27b61975625582d535ae85644",
+        "rev": "073d2ee99c5de9550b2b9ee597abf9dd7eadefca",
         "type": "github"
       },
       "original": {
@@ -279,11 +279,11 @@
     "snacks-nvim": {
       "flake": false,
       "locked": {
-        "lastModified": 1797009199,
-        "narHash": "sha256-oune5jyAaZMJxKU4p/3OFjD5dXt2X4Sqme3Uu806zUM=",
+        "lastModified": 1798096153,
+        "narHash": "sha256-kXApnKCDykTC8ESujQD+s3MjOexQxElGKTozl7iP0i4=",
         "owner": "folke",
         "repo": "snacks.nvim",
-        "rev": "c3c86b1f7bd0b5da81f04d6a36b137ae50f2f44e",
+        "rev": "f0b53692ffae53647b2cfd2627e8d9254994fa04",
         "type": "github"
       },
       "original": {
